@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Daftar Judul dari MongoDB</h1>
+
+  <div *ngIf="loading" class="loading">
+    <p>Memuat data...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadTitles()">Coba Lagi</button>
+  </div>
+
+  <div *ngIf="!loading && !error">
+    <div *ngIf="titles.length === 0" class="no-data">
+      <p>Tidak ada data judul.</p>
+    </div>
+
+    <div *ngIf="titles.length > 0" class="titles-list">
+      <div class="title-card" *ngFor="let item of titles">
+        <h3>{{ item.title }}</h3>
+        <small *ngIf="item.createdAt">Dibuat: {{ item.createdAt | date:'medium' }}</small>
+      </div>
+    </div>
+  </div>
+</div>
